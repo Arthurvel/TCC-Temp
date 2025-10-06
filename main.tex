@@ -1,0 +1,105 @@
+\documentclass[12pt]{tcc} 
+
+\usepackage[brazil]{babel} 
+\usepackage[T1]{fontenc}
+\usepackage{datetime2}
+\DTMsetdatestyle{ddmmyyyy}
+\usepackage[portuguese,ruled,linesnumbered,algochapter,titlenumbered]{algorithm2e}
+
+
+\graphicspath{{./figures/}}
+
+% Informações do trabalho
+\newcommand\dtitle{Avaliação e Automação de Vulnerabilidades: Um Estudo de SAST e DAST em pipelines CI/CD}
+\newcommand\dauthor{Athur José Velozo Ribeiro}
+\newcommand\dadvisor{Diego Cardoso Borda Castro}
+
+% Definição de acronimos
+
+\makeglossaries
+
+\newacronym{TCC}{TCC}{Trabalho de Conclusão de Curso}
+
+\begin{document}
+	\pagenumbering{gobble}
+	\pagenumbering{roman}
+	
+	\dcover
+	
+	\dcoverback
+	
+	\dlibrary{ficha.pdf}
+	
+	\ddedicatory{
+		\raggedleft \normalsize Dedicatória.
+	}
+	
+	\dacknowledgment{
+		Agradece-se à CAPES, CNPq e FAPERJ pelo financiamento parcial desta pesquisa.\\
+		\\
+		Agradece-se também Noname.
+	}
+	
+	\dresumo{resumo texto}{palvras-chaves texto}	
+	
+	\dabstract{resume text}{key words}
+	
+	\dtables
+	
+  
+	
+	\pagenumbering{arabic}
+	\justifying
+	
+	\chapter{Introdução}
+	\label{sec_introducao}
+	
+	Nos últimos anos, a segurança da informação tornou-se um assunto frequente nos grandes veículos de mídia, sendo essa frequência impulsionada por conta de grandes vazamentos de dados originados por vulnerabilidades exploradas por hackers em ataques cibernéticos a diversas aplicações. Com isso, a preocupação com a segurança da informação aumenta cada vez mais em diversos ambientes, tanto no ambiente empresarial quanto no ambiente educacional. Nesse contexto, o SAST e o DAST aplicados em CI/CD estão sendo cada vez mais adotados no processo de desenvolvimento de aplicações, como tática para mitigar vulnerabilidades tanto na fase de desenvolvimento de código quanto em aplicações já em funcionamento.
+
+Apesar da crescente preocupação com a segurança da informação, muitas aplicações no Brasil ainda apresentam vulnerabilidades e falhas passíveis de exploração por hackers. Essa realidade expõe organizações a riscos significativos, mesmo diante da adoção de boas práticas de desenvolvimento de software. Diante desse cenário, surge a seguinte necessidade de pesquisa: como a avaliação e automação de vulnerabilidades, por meio de SAST e DAST em pipelines de CI/CD, podem contribuir para a segurança da informação em aplicações?
+
+Para que o trabalho possa ser realizado, a aplicação WeGia será utilizada como objeto de estudo. Trata-se de uma solução livre que busca ofertar um gerenciador para instituições assistenciais, organizações sem fins lucrativos que atuam em diversas áreas para promover o bem-estar social e a inclusão de indivíduos em situação de vulnerabilidade.
+
+A escolha do tema deste trabalho surge da crescente relevância da segurança da informação no cenário atual, em que ataques cibernéticos estão cada vez mais comuns e exploram vulnerabilidades de formas cada vez mais sofisticadas. Além disso, soluções SAST e DAST em pipelines de CI/CD estão cada vez mais presentes no ciclo de desenvolvimento de aplicações, o que reforça a importância do estudo.
+
+A fim de validar o tema desta pesquisa, o trabalho terá alguns objetivos, tais como: reavaliar vulnerabilidades reportadas anteriormente e verificar suas correções; buscar por novas vulnerabilidades na aplicação; implementar uma ferramenta de análise de código em pipelines, de modo que os processos de CI/CD estejam seguros, prevenindo a ocorrência de possíveis vulnerabilidades futuras.
+
+Este trabalho se justifica pela demanda de estudo e validação acerca do uso de SAST e DAST em pipelines de CI/CD e sua contribuição para a segurança de aplicações em fase de desenvolvimento e execução, tanto em ambientes empresariais quanto acadêmicos.
+
+	
+	
+	\chapter{Fundamentação Teórica}
+	\label{sec_fund_teorica}
+	texto
+	
+	
+	\chapter{Trabalhos Relacionados}
+	\label{sec_trabalhos_relacionados}
+	texto
+	
+	\chapter{Método} 
+	\label{sec_metodologia}
+	texto
+	
+	\chapter{Resultados}
+	\label{sec_resultados}
+	texto
+	
+	\chapter{Conclusão}
+	\label{sec_conclusao}
+	texto
+	
+	\newcommand{\Extrachap}[1]{\chapter*{#1}\markboth{#1}{#1}%
+		\addcontentsline{toc}{chapter}{#1}}
+	
+	\Extrachap{Referências}
+	
+	\renewcommand{\bibsection}{}
+	\renewcommand{\bibname}{}
+	
+	\bibliography{references}
+	\bibliographystyle{apalike}
+	\label{bibfinalpage}
+	
+	\label{lastpage}
+\end{document}
