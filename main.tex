@@ -5,101 +5,228 @@
 \usepackage{datetime2}
 \DTMsetdatestyle{ddmmyyyy}
 \usepackage[portuguese,ruled,linesnumbered,algochapter,titlenumbered]{algorithm2e}
-
+\usepackage{cite}
+\usepackage{url}
+\usepackage{natbib} % TENTE USAR NATBIB EM VEZ DE CITE
 
 \graphicspath{{./figures/}}
 
 % Informações do trabalho
 \newcommand\dtitle{Avaliação e Automação de Vulnerabilidades: Um Estudo de SAST e DAST em pipelines CI/CD}
-\newcommand\dauthor{Athur José Velozo Ribeiro}
+\newcommand\dauthor{Arthur José Velozo Ribeiro}
 \newcommand\dadvisor{Diego Cardoso Borda Castro}
 
 % Definição de acronimos
-
 \makeglossaries
 
 \newacronym{TCC}{TCC}{Trabalho de Conclusão de Curso}
 
 \begin{document}
-	\pagenumbering{gobble}
-	\pagenumbering{roman}
-	
-	\dcover
-	
-	\dcoverback
-	
-	\dlibrary{ficha.pdf}
-	
-	\ddedicatory{
-		\raggedleft \normalsize Dedicatória.
-	}
-	
-	\dacknowledgment{
-		Agradece-se à CAPES, CNPq e FAPERJ pelo financiamento parcial desta pesquisa.\\
-		\\
-		Agradece-se também Noname.
-	}
-	
-	\dresumo{resumo texto}{palvras-chaves texto}	
-	
-	\dabstract{resume text}{key words}
-	
-	\dtables
-	
-  
-	
-	\pagenumbering{arabic}
-	\justifying
-	
-	\chapter{Introdução}
-	\label{sec_introducao}
-	
-	Nos últimos anos, a segurança da informação tornou-se um assunto frequente nos grandes veículos de mídia, sendo essa frequência impulsionada por conta de grandes vazamentos de dados originados por vulnerabilidades exploradas por hackers em ataques cibernéticos a diversas aplicações. Com isso, a preocupação com a segurança da informação aumenta cada vez mais em diversos ambientes, tanto no ambiente empresarial quanto no ambiente educacional. Nesse contexto, o SAST e o DAST aplicados em CI/CD estão sendo cada vez mais adotados no processo de desenvolvimento de aplicações, como tática para mitigar vulnerabilidades tanto na fase de desenvolvimento de código quanto em aplicações já em funcionamento.
 
-Apesar da crescente preocupação com a segurança da informação, muitas aplicações no Brasil ainda apresentam vulnerabilidades e falhas passíveis de exploração por hackers. Essa realidade expõe organizações a riscos significativos, mesmo diante da adoção de boas práticas de desenvolvimento de software. Diante desse cenário, surge a seguinte necessidade de pesquisa: como a avaliação e automação de vulnerabilidades, por meio de SAST e DAST em pipelines de CI/CD, podem contribuir para a segurança da informação em aplicações?
+% Pré-textuais
+\pagenumbering{gobble}
+\pagenumbering{roman}
 
-Para que o trabalho possa ser realizado, a aplicação WeGia será utilizada como objeto de estudo. Trata-se de uma solução livre que busca ofertar um gerenciador para instituições assistenciais, organizações sem fins lucrativos que atuam em diversas áreas para promover o bem-estar social e a inclusão de indivíduos em situação de vulnerabilidade.
+\dcover
+\dcoverback
 
-A escolha do tema deste trabalho surge da crescente relevância da segurança da informação no cenário atual, em que ataques cibernéticos estão cada vez mais comuns e exploram vulnerabilidades de formas cada vez mais sofisticadas. Além disso, soluções SAST e DAST em pipelines de CI/CD estão cada vez mais presentes no ciclo de desenvolvimento de aplicações, o que reforça a importância do estudo.
+\dlibrary{ficha.pdf}
 
-A fim de validar o tema desta pesquisa, o trabalho terá alguns objetivos, tais como: reavaliar vulnerabilidades reportadas anteriormente e verificar suas correções; buscar por novas vulnerabilidades na aplicação; implementar uma ferramenta de análise de código em pipelines, de modo que os processos de CI/CD estejam seguros, prevenindo a ocorrência de possíveis vulnerabilidades futuras.
+\ddedicatory{
+	\raggedleft \normalsize Dedicatória.
+}
 
-Este trabalho se justifica pela demanda de estudo e validação acerca do uso de SAST e DAST em pipelines de CI/CD e sua contribuição para a segurança de aplicações em fase de desenvolvimento e execução, tanto em ambientes empresariais quanto acadêmicos.
+\dacknowledgment{
+	Agradece-se à CAPES, CNPq e FAPERJ pelo financiamento parcial desta pesquisa.\\
+	\\
+	Agradece-se também Noname.
+}
 
-	
-	
-	\chapter{Fundamentação Teórica}
-	\label{sec_fund_teorica}
-	texto
-	
-	
-	\chapter{Trabalhos Relacionados}
-	\label{sec_trabalhos_relacionados}
-	texto
-	
-	\chapter{Método} 
-	\label{sec_metodologia}
-	texto
-	
-	\chapter{Resultados}
-	\label{sec_resultados}
-	texto
-	
-	\chapter{Conclusão}
-	\label{sec_conclusao}
-	texto
-	
-	\newcommand{\Extrachap}[1]{\chapter*{#1}\markboth{#1}{#1}%
-		\addcontentsline{toc}{chapter}{#1}}
-	
-	\Extrachap{Referências}
-	
-	\renewcommand{\bibsection}{}
-	\renewcommand{\bibname}{}
-	
-	\bibliography{references}
-	\bibliographystyle{apalike}
-	\label{bibfinalpage}
-	
-	\label{lastpage}
+\dresumo{resumo texto}{palvras-chaves texto}	
+\dabstract{resume text}{key words}
+
+\dtables
+
+% Texto
+\pagenumbering{arabic}
+\justifying
+
+\chapter{Introdução}
+\label{sec_introducao}
+
+Este capítulo visa expor o contexto, a motivação, a metodologia, os problemas que este trabalho pretende abordar, além da estrutura do texto.
+
+\section{Motivação e Contexto}
+
+Recentemente, a segurança da informação tornou-se um tópico frequente na mídia, impulsionada por relevantes vazamentos de dados decorrentes de vulnerabilidades exploradas por hackers em ataques cibernéticos direcionados a múltiplas aplicações \cite{Botacin2021A,caramancion2020exploration}. A inquietação acerca da segurança da informação aumenta de maneira constante em múltiplos contextos, tanto no âmbito empresarial quanto no educacional \cite{nagli2022pandemia}. Várias estratégias têm sido implementadas com o objetivo de reduzir riscos, englobando o aprimoramento de políticas de segurança, a formação de equipes especializadas e a utilização de ferramentas para a detecção e a correção de vulnerabilidades em sistemas \cite{teixeira2021seguranca}.
+
+Diversas ferramentas com finalidades distintas podem ser empregadas na busca por mitigar vulnerabilidades, como a utilização de analisadores de pacotes, automatizadores de métricas de qualidade do código, além de analisadores de código estático e dinâmico. Estes dois últimos serão o foco deste estudo \cite{bernardino2024desenvolvimento}. O SAST (\textit{Static Application Security Testing}) pode ser definido como a verificação estática do código-fonte de um software, visando detectar vulnerabilidades antes da sua execução, possibilitando a correção prévia de falhas. O DAST (\textit{Dynamic Application Security Testing}) tem como objetivo a identificação de vulnerabilidades; contudo, é realizado de maneira dinâmica, ou seja, com a aplicação em funcionamento, simulando interações reais a fim de detectar falhas durante o tempo de execução \cite{sharma2021review}.
+
+As técnicas de CI e CD são frequentemente empregadas em conjunto, viabilizando a automação dos processos relacionados à construção, teste e implantação de aplicações. A combinação dessas práticas possibilita que equipes de desenvolvimento identifiquem prontamente erros, diminuam o tempo para a entrega de novas funcionalidades e elevem a confiabilidade do software. A inclusão de ferramentas de SAST e DAST nesses pipelines automatizados possibilita a detecção e a correção de vulnerabilidades de maneira ágil e contínua, fomentando um ciclo de desenvolvimento mais seguro e eficaz \cite{marandi2023implementing}.
+
+Apesar da crescente preocupação com a segurança da informação, muitas aplicações no Brasil ainda apresentam vulnerabilidades e falhas passíveis de exploração por hackers \cite{alves2022ataques}. O que pode ser uma consequência da falta de conhecimento sobre práticas de segurança. Diante desse cenário, surge a seguinte necessidade de pesquisa: \textbf{como a avaliação e automação de vulnerabilidades, por meio de SAST e DAST em pipelines de CI/CD, podem contribuir para a segurança da informação em aplicações?}
+
+Para a realização do trabalho, a aplicação WeGia será utilizada como foco de análise. Configura-se como uma solução de software livre destinada a oferecer um sistema de gestão para instituições assistenciais e organizações não governamentais que operam em diversos setores, com a finalidade de fomentar o bem-estar social e a inclusão de indivíduos em situação de vulnerabilidade \cite{lazarin2024wegia}. A seleção da aplicação se deu em função de sua primeira versão, na qual foi realizado um teste de penetração que identificou mais de 100 vulnerabilidades \cite{LabRedesCefetRJ_WeGIA_security}. Essas vulnerabilidades foram sanadas por meio da refatoração do sistema, em conformidade com as boas práticas de desenvolvimento de software. Em virtude do exposto, o trabalho em questão tem como objetivo implementar a esteira de integração com SAST e DAST, visando identificar cada uma das vulnerabilidades antigas na nova versão da aplicação.
+
+\section{Objetivos}
+\label{subsec:objetivos}
+
+O presente estudo visa demonstrar e aplicar o uso de SAST e DAST em pipelines de CI/CD em uma aplicação web, com a finalidade de aprimorar sua segurança. O objetivo principal pode ser subdividido em objetivos específicos, como:
+
+\begin{itemize}
+    \item Reavaliar de forma manual as vulnerabilidades previamente reportadas, verificando se as correções implementadas foram eficazes;
+    \item Identificar e analisar novas vulnerabilidades presentes na aplicação;
+    \item Demonstrar a utilização de SAST e DAST em esteiras de CI/CD com o objetivo de prevenir vulnerabilidades futuras.
+\end{itemize}
+
+\section{Metodologia}
+
+A metodologia adotada neste trabalho foi estruturada com o objetivo de garantir rigor científico, sistematicidade e reprodutibilidade no processo de avaliação das vulnerabilidades e na implementação das ferramentas de SAST e DAST em pipelines de CI/CD. Para isso, o desenvolvimento da pesquisa foi organizado em quatro etapas principais: planejamento da pesquisa, análise dos resultados, desenvolvimento prático e busca na literatura cinza.
+
+\subsection{Planejamento da Pesquisa}
+
+Esta etapa compreendeu a definição dos procedimentos metodológicos necessários à condução do estudo. Foram estabelecidos os seguintes pontos:
+
+\begin{itemize}
+    \item Definição da questão de pesquisa e das questões específicas associadas ao estudo de caso;
+    \item Construção da \textit{string} de busca para identificação de material bibliográfico relevante;
+    \item Determinação dos critérios para seleção, exclusão e avaliação da qualidade dos artigos;
+    \item Levantamento e análise das vulnerabilidades previamente reportadas na aplicação WeGia;
+    \item Definição das técnicas e ferramentas que seriam utilizadas no teste de penetração e nas análises estáticas e dinâmicas.
+\end{itemize}
+
+\subsection{Análise dos Resultados da Pesquisa}
+
+Após o levantamento da literatura, procedeu-se à avaliação e interpretação dos estudos selecionados, incluindo artigos científicos e relatórios técnicos relacionados ao uso de SAST, DAST e práticas de segurança em pipelines de CI/CD. Também foram analisados os \textit{reports} de vulnerabilidades da versão anterior do WeGia, de modo a compreender o contexto de segurança da aplicação e identificar padrões recorrentes de falhas.
+
+\subsection{Desenvolvimento Prático}
+
+A etapa prática consistiu na execução do estudo sobre a aplicação WeGia. Nessa fase, foram realizadas:
+
+\begin{itemize}
+    \item A reavaliação manual das vulnerabilidades identificadas na versão anterior do sistema;
+    \item A análise automatizada utilizando ferramentas de SAST para inspeção estática do código-fonte;
+    \item A análise automatizada utilizando ferramentas de DAST para inspeção dinâmica da aplicação em execução;
+    \item A comparação entre os resultados das análises, visando compreender a efetividade de cada abordagem;
+    \item A implementação e avaliação de uma esteira de CI/CD com SAST e DAST integrados, para detecção contínua de vulnerabilidades.
+\end{itemize}
+
+Os resultados obtidos nas etapas de SAST e DAST foram documentados e discutidos, destacando as vulnerabilidades detectadas, sua classificação e os impactos potenciais na segurança da aplicação.
+
+\subsection{Busca na Literatura Cinza}
+
+Além das publicações acadêmicas tradicionais, foi incorporada ao estudo uma busca estruturada na literatura cinza, abrangendo materiais não disponibilizados por canais comerciais ou editoriais formais. Essa busca contemplou relatórios técnicos, repositórios de projetos, documentos governamentais, \textit{white papers}, publicações em plataformas especializadas e bancos de dados de vulnerabilidades. A literatura cinza foi particularmente relevante por fornecer estudos recentes, resultados práticos e discussões aplicadas sobre segurança ofensiva e defensiva, CI/CD e DevSecOps.
+
+\section{Organização do texto}
+
+Este projeto de conclusão de curso está dividido em cinco capítulos. O atual introduziu e contextualizou sobre o assunto abordado, evidenciando os problemas investigados e a questão de pesquisa.
+
+O Capítulo 2 aborda a fundamentação teórica sobre o tema, servindo como base para o entendimento dos demais capítulos.
+
+O Capítulo 3 apresenta os trabalhos relacionados, discutindo estudos anteriores sobre o tema de SAST e DAST em esteiras de CI/CD.
+
+O Capítulo 4 descreve a proposta de solução do trabalho, sendo a realização do teste de penetração na aplicação do WeGia e a implantação da esteira de integração contínua com SAST e DAST.
+
+O Capítulo 5 conclui o trabalho, apresentando uma discussão final sobre o tema, bem como sugestões de trabalhos futuros e considerações finais.
+
+\section{Questões de Pesquisa para Estudo de Caso}
+
+Diante do problema apresentado, o estudo busca responder à seguinte questão de pesquisa:
+
+\begin{quote}
+    \textbf{Como a avaliação e automação de vulnerabilidades, por meio de SAST e DAST em pipelines de CI/CD, podem contribuir para a segurança da informação em aplicações?}
+\end{quote}
+
+Para apoiar essa investigação, são propostas as seguintes questões específicas:
+
+\begin{enumerate}
+    \item Qual a efetividade das ferramentas SAST e DAST na detecção de vulnerabilidades em aplicações?
+    \item Como o SAST no ciclo de desenvolvimento pode prevenir vulnerabilidades na aplicação?
+    \item Quais desafios técnicos e limitações foram observados durante a integração dessas ferramentas na aplicação WeGia?
+\end{enumerate}
+
+\section{Delimitações de Estudo}
+
+Este trabalho delimita-se à avaliação e automação de vulnerabilidades, baseado na implementação de SAST e DAST — ferramentas de segurança automatizada — em pipelines de integração e entrega contínua (CI/CD), com o foco principal em identificar e prevenir vulnerabilidades em aplicações.
+
+A pesquisa será conduzida por meio de um estudo de caso único, utilizando a aplicação \textit{WeGia} como objeto de estudo. O trabalho irá considerar vulnerabilidades reportadas anteriormente, juntamente com a eficácia de suas correções, somando-se a um teste de intrusão em busca de novas vulnerabilidades e à implementação de detecção de vulnerabilidades em nível de desenvolvimento.
+
+O ambiente será implementado utilizando o \textit{GitHub Actions} para automações referentes ao pipeline CI/CD.
+
+Assim, o foco principal é demonstrar, de forma prática, como a automação por meio de SAST e DAST pode contribuir para um ciclo de desenvolvimento mais seguro e eficiente.
+
+
+\chapter{Fundamentação Teórica}
+\label{sec_fund_teorica}
+
+
+\section{Segurança da Informação}
+
+A segurança da informação é definida pela preservação de três pilares fundamentais: confidencialidade, integridade e disponibilidade dos dados \cite{ISO27001:2022}. Esses princípios orientam a forma adequada de tratamento das informações no ambiente digital.
+
+Com o avanço acelerado do mercado de Tecnologia da Informação no Brasil \cite{ABES_EstudoMercadoSoftware_2020}, observa-se também um aumento significativo na quantidade de vulnerabilidades presentes em sistemas. Uma vulnerabilidade pode ser compreendida como uma fraqueza explorável por agentes mal-intencionados, com a finalidade de violar os pilares da segurança da informação. Nesse contexto, este trabalho busca evidenciar a importância da identificação de vulnerabilidades ao longo das etapas de desenvolvimento de software.
+
+\section{SAST}
+
+Os testes em aplicações desempenham papel essencial na identificação de vulnerabilidades. A abordagem SAST (\textit{Static Application Security Testing}), ou Teste Estático de Segurança de Aplicações, consiste na análise do código-fonte para detecção de possíveis falhas antes de a aplicação ser disponibilizada em produção \cite{arXiv_SAST_DAST_2021}.
+
+Além de contribuir para um desenvolvimento seguro, ferramentas SAST também promovem melhorias gerais no código, uma vez que realizam análises estruturais e de boas práticas \cite{arXiv_SAST_DAST_2021}. Outro benefício refere-se ao caráter educativo: essas ferramentas fornecem explicações detalhadas sobre cada vulnerabilidade detectada, acompanhadas de sugestões de correção \cite{arXiv_SAST_DAST_2021}.
+
+\section{DAST}
+
+DAST (\textit{Dynamic Application Security Testing}), ou Testes Dinâmicos de Segurança de Aplicações, consiste na simulação de ataques com o objetivo de identificar vulnerabilidades em sistemas já em execução, normalmente em ambientes de homologação controlados \cite{arXiv_IntegratingDAST_2025}.
+
+Mesmo quando uma aplicação passa previamente por ferramentas SAST, é possível que algumas vulnerabilidades permaneçam. Assim, o uso de DAST complementa a segurança ao verificar o comportamento real da aplicação em execução \cite{Silva_EstudoComparativoFerramentas_2025}.
+
+\section{SAST e DAST}
+
+A combinação de SAST e DAST fornece uma cobertura mais completa do ciclo de desenvolvimento, sendo considerada uma boa prática para pipelines de CI/CD \cite{arXiv_IntegratingDAST_2025}.
+
+\section{CI/CD – Integração Contínua e Entrega Contínua}
+
+Integração Contínua (\textit{Continuous Integration}) e Entrega Contínua (\textit{Continuous Delivery}) constituem práticas essenciais no desenvolvimento ágil moderno. Elas visam automatizar etapas como compilação, testes e implantação, reduzindo falhas humanas e acelerando o ciclo de entrega de software \cite{LabRedesCefetRJ_WeGIA_security}.
+
+\chapter{Revisão da Literatura / Trabalhos Relacionados}
+\label{sec_trabalhos_relacionados}
+texto
+
+\chapter{Proposta} 
+\label{sec_metodologia}
+texto
+
+\chapter{Conclusão}
+\label{sec_conclusao}
+texto
+
+% ----------------------------------------------------------
+%                SOLUÇÃO DEFINITIVA PARA REFERÊNCIAS
+% ----------------------------------------------------------
+
+\cleardoublepage
+\phantomsection % Para hyperref
+\addcontentsline{toc}{chapter}{Referências}
+
+% TENTE ESTAS OPÇÕES UMA POR UMA:
+
+% OPÇÃO 1: Com natbib (recomendado)
+\bibliographystyle{apalike}
+\bibliography{references}
+
+% OU OPÇÃO 2: Se a OPÇÃO 1 não funcionar, comente-a e use:
+% \renewcommand{\bibname}{Referências}
+% \bibliographystyle{apalike}
+% \bibliography{references}
+
+% OU OPÇÃO 3: Método manual (último recurso)
+% \begin{thebibliography}{99}
+% \bibitem{Botacin2021A} Botacin, M., \& Gregio, A. (2021). A {[}in{]}segurança dos sistemas governamentais brasileiros: Um estudo de caso em sistemas web e redes abertas. \textit{arXiv}, abs/2109.06068.
+% 
+% \bibitem{caramancion2020exploration} Caramancion, K. M. (2020). An exploration of disinformation as a cybersecurity threat. In \textit{2020 3rd International Conference on Information and Computer Technologies (ICICT)} (pp. 440--444). IEEE.
+% 
+% % Adicione todas as outras referências manualmente seguindo o mesmo padrão
+% \end{thebibliography}
+
+\label{bibfinalpage}
+\label{lastpage}
+
 \end{document}
